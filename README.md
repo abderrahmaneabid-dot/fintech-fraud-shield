@@ -2,6 +2,8 @@
 
 Système Full-Stack de détection de fraude financière en temps réel entraîné sur **6,36 millions de transactions Mobile Money (PaySim)**, combinant un pipeline **Machine Learning (Scikit-Learn)**, une API **FastAPI** et un tableau de bord interactif **React + TailwindCSS**.
 
+![Simulator Preview](docs/simulator.png)
+
 ---
 
 ## Problématique & Méthodologie
@@ -28,14 +30,17 @@ Découpage stratifié **70 % Train / 30 % Test** (`stratify=y`) et standardisati
 | **Decision Tree**                  |   86,78 %   |   99,59 %   |   92,74 %   |   0,9950   | 29.59s  |
 | **Random Forest (Champion)**       | **99,96 %** | **99,59 %** | **99,78 %** | **0,9972** | 136.68s |
 
+![Benchmark Preview](docs/benchmark.png)
+
 ---
 
 ## Architecture du Projet
 
-```text
+````text
 fintech-fraud-shield/
 ├── api/
 │   └── main.py                 # Microservice REST FastAPI (/predict, /metrics)
+├── docs/                       # Captures d'écran du Dashboard
 ├── frontend/                   # Application React + Vite + TailwindCSS
 ├── models/                     # Modèles sérialisés (.joblib) & métriques JSON
 ├── src/
@@ -43,36 +48,39 @@ fintech-fraud-shield/
 │   └── 02_train_models.py      # Feature Engineering, Benchmark & Threshold Tuning
 ├── requirements.txt
 └── README.md
-```
 
----
 
-## Installation & Démarrage
+ Installation & Démarrage
+1. Entraîner les modèles (Optionnel — artefacts déjà générés dans models/)
+Placez le fichier Kaggle PS_20174392719_1491204439457_log.csv sous data/paysim.csv, puis :
 
-### 1. Entraîner les modèles (Optionnel — artefacts déjà générés dans `models/`)
-
-Placez le fichier Kaggle `PS_20174392719_1491204439457_log.csv` sous `data/paysim.csv`, puis :
-
-```bash
+Bash
 pip install -r requirements.txt
 python src/01_data_audit.py
 python src/02_train_models.py
-```
-
-### 2. Lancer l'API Backend (FastAPI)
-
-```bash
+2. Lancer l'API Backend (FastAPI)
+Bash
 python -m uvicorn api.main:app --reload --port 8000
-```
+Documentation interactive Swagger disponible sur http://127.0.0.1:8000/docs.
 
-Documentation interactive Swagger disponible sur `http://127.0.0.1:8000/docs`.
-
-### 3. Lancer l'Interface Web (React + TailwindCSS)
-
-```bash
+3. Lancer l'Interface Web (React + TailwindCSS)
+Bash
 cd frontend
 npm install
 npm run dev
-```
+Accédez au tableau de bord sur http://localhost:5173.
 
-Accédez au tableau de bord sur `http://localhost:5173`.
+
+---
+
+### 4. Push l-GitHub
+Créer repository jdid f GitHub smito **`fintech-fraud-shield`**, o lansi had les commandes f terminal mn l-racine dyal l-projet:
+
+```bash
+git init
+git add .
+git commit -m "feat: full-stack real-time fraud detection system (ML + FastAPI + React)"
+git branch -M main
+git remote add origin https://github.com/abderrahmaneabid-dot/fintech-fraud-shield.git
+git push -u origin main
+````
