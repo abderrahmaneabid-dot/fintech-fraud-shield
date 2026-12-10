@@ -2,8 +2,6 @@
 
 Système Full-Stack de détection de fraude financière en temps réel entraîné sur **6,36 millions de transactions Mobile Money (PaySim)**, combinant un pipeline **Machine Learning (Scikit-Learn)**, une API **FastAPI** et un tableau de bord interactif **React + TailwindCSS**.
 
-![Simulator Preview](docs/simulator.png)
-
 ---
 
 ## Problématique & Méthodologie
@@ -30,8 +28,6 @@ Découpage stratifié **70 % Train / 30 % Test** (`stratify=y`) et standardisati
 | **Decision Tree**                  |   86,78 %   |   99,59 %   |   92,74 %   |   0,9950   | 29.59s  |
 | **Random Forest (Champion)**       | **99,96 %** | **99,59 %** | **99,78 %** | **0,9972** | 136.68s |
 
-![Benchmark Preview](docs/benchmark.png)
-
 ---
 
 ## Architecture du Projet
@@ -40,7 +36,6 @@ Découpage stratifié **70 % Train / 30 % Test** (`stratify=y`) et standardisati
 fintech-fraud-shield/
 ├── api/
 │   └── main.py                 # Microservice REST FastAPI (/predict, /metrics)
-├── docs/                       # Captures d'écran du Dashboard
 ├── frontend/                   # Application React + Vite + TailwindCSS
 ├── models/                     # Modèles sérialisés (.joblib) & métriques JSON
 ├── src/
@@ -49,3 +44,35 @@ fintech-fraud-shield/
 ├── requirements.txt
 └── README.md
 ```
+
+---
+
+## Installation & Démarrage
+
+### 1. Entraîner les modèles (Optionnel — artefacts déjà générés dans `models/`)
+
+Placez le fichier Kaggle `PS_20174392719_1491204439457_log.csv` sous `data/paysim.csv`, puis :
+
+```bash
+pip install -r requirements.txt
+python src/01_data_audit.py
+python src/02_train_models.py
+```
+
+### 2. Lancer l'API Backend (FastAPI)
+
+```bash
+python -m uvicorn api.main:app --reload --port 8000
+```
+
+Documentation interactive Swagger disponible sur `http://127.0.0.1:8000/docs`.
+
+### 3. Lancer l'Interface Web (React + TailwindCSS)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Accédez au tableau de bord sur `http://localhost:5173`.
